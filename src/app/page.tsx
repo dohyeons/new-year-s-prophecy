@@ -1,4 +1,4 @@
-import ProphecyButton from "@/components/prophecyButton";
+import ProphecyButton from "@/components/ProphecyButton";
 import { BookOpen } from "lucide-react";
 
 export default function Home() {

@@ -26,7 +26,7 @@ export default function Home() {
 			</div>
 			<div></div>
 			<Button
-				className="mb-8 px-12 py-6 bg-[#734A3C] text-lg font-medium text-white cursor-pointer"
+				className="mb-8 px-12 py-6 bg-[#734A3C]  hover:bg-[#734A3C]/90 text-lg font-medium text-white cursor-pointer"
 				onClick={() => {
 					router.push("/questions");
 				}}

@@ -27,8 +27,8 @@ export default function RootLayout({
 			<body
 				className={`${geistSans.variable} ${geistMono.variable} antialiased`}
 			>
-				<main className="border bg-[#f8f5ed]">
-					<div className="w-full max-w-3xl mx-auto flex border flex-col items-center min-h-screen">
+				<main className="bg-[#f8f5ed]">
+					<div className="w-full max-w-3xl mx-auto flex flex-col items-center min-h-screen">
 						{children}
 					</div>
 				</main>

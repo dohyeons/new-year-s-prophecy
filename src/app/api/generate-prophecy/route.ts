@@ -24,7 +24,7 @@ export async function POST(request: Request) {
 - 감정: ${emotions}
 
 출력 조건:
-- 실제 존재하는 책 1권과 문장 1개 선택
+- 실제 존재하는 책 1권과 문장 1개 선택. 지어내지 말 것.
 - 예언은 2문장
 - 존댓말
 - 위안과 안심을 줄 것

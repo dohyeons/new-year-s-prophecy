@@ -1,26 +1,66 @@
 "use client";
 
-import { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 
-function ResultContent() {
+interface Prophecy {
+	bookTitle: string;
+	bookAuthor: string;
+	quote: string;
+	prophecyText: string;
+}
+
+export default function ResultPage() {
 	const router = useRouter();
-	const searchParams = useSearchParams();
 	const [copied, setCopied] = useState(false);
+	const [prophecy, setProphecy] = useState<Prophecy | null>(null);
+	const [isLoaded, setIsLoaded] = useState(false);
+
+	useEffect(() => {
+		const stored = sessionStorage.getItem("prophecy");
+		if (stored) {
+			const data = JSON.parse(stored) as Prophecy;
+			// eslint-disable-next-line
+			setProphecy(data);
+		}
+		setIsLoaded(true);
+	}, []);
+
+	if (!isLoaded) {
+		return <div className="py-8 px-4 text-center">로딩 중...</div>;
+	}
+
+	if (!prophecy) {
+		return (
+			<div className="py-8 px-4 text-center">
+				<p className="mb-4">예언 결과가 없습니다.</p>
+				<Button
+					onClick={() => router.push("/")}
+					className="px-12 py-6 bg-[#734A3C] hover:bg-[#734A3C]/90 text-lg font-medium text-white cursor-pointer"
+				>
+					예언 받으러 가기
+				</Button>
+			</div>
+		);
+	}
 
 	const handleShare = async () => {
-		await navigator.clipboard.writeText(window.location.href);
+		const baseUrl = window.location.origin;
+		const shareText = `🔮 2026년 나의 예언
+
+📖 「${prophecy.bookTitle}」 - ${prophecy.bookAuthor}
+"${prophecy.quote}"
+
+✨ ${prophecy.prophecyText}
+
+👉 나도 예언 받기: ${baseUrl}`;
+
+		await navigator.clipboard.writeText(shareText);
 		setCopied(true);
 		setTimeout(() => setCopied(false), 2000);
 	};
 
-	const prophecy = {
-		bookTitle: searchParams.get("bookTitle") || "",
-		bookAuthor: searchParams.get("bookAuthor") || "",
-		quote: searchParams.get("quote") || "",
-		prophecyText: searchParams.get("prophecyText") || "",
-	};
 	return (
 		<div className="py-8 px-4">
 			<div className="mb-4">
@@ -55,15 +95,5 @@ function ResultContent() {
 				</Button>
 			</div>
 		</div>
-	);
-}
-
-export default function ResultPage() {
-	return (
-		<Suspense
-			fallback={<div className="py-8 px-4 text-center">로딩 중...</div>}
-		>
-			<ResultContent />
-		</Suspense>
 	);
 }

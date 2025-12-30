@@ -41,13 +41,8 @@ export default function QuestionPage() {
 		});
 		const { result } = await response.json();
 
-		const params = new URLSearchParams({
-			bookTitle: result.bookTitle,
-			bookAuthor: result.bookAuthor,
-			quote: result.quote,
-			prophecyText: result.prophecyText,
-		});
-		router.push(`/result?${params.toString()}`);
+		sessionStorage.setItem("prophecy", JSON.stringify(result));
+		router.push("/result");
 	};
 
 	if (isLoading) {

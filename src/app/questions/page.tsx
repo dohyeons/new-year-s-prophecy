@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
 const emotionOptions = [
@@ -15,11 +16,26 @@ const emotionOptions = [
 ];
 
 export default function QuestionPage() {
+	const router = useRouter();
 	const [thought, setThought] = useState("");
 	const [emotions, setEmotions] = useState<string[]>([]);
 
-	const onSubmit = (e: FormEvent) => {
+	const onSubmit = async (e: FormEvent) => {
 		e.preventDefault();
+		const response = await fetch("/api/generate-prophecy", {
+			method: "POST",
+			headers: { "Content-Type": "application/json" },
+			body: JSON.stringify({ thought, emotions }),
+		});
+		const { result } = await response.json();
+		console.log(result);
+		const params = new URLSearchParams({
+			bookTitle: result.bookTitle,
+			bookAuthor: result.bookAuthor,
+			quote: result.quote,
+			prophecyText: result.prophecyText,
+		});
+		router.push(`/result?${params.toString()}`);
 	};
 	return (
 		<div className="max-w-2xl w-full">

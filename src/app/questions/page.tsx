@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { BookOpen } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
 
@@ -19,16 +20,17 @@ export default function QuestionPage() {
 	const router = useRouter();
 	const [thought, setThought] = useState("");
 	const [emotions, setEmotions] = useState<string[]>([]);
-
+	const [isLoading, setIsLoading] = useState<boolean>(false);
 	const onSubmit = async (e: FormEvent) => {
 		e.preventDefault();
+		setIsLoading(true);
 		const response = await fetch("/api/generate-prophecy", {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({ thought, emotions }),
 		});
 		const { result } = await response.json();
-		console.log(result);
+
 		const params = new URLSearchParams({
 			bookTitle: result.bookTitle,
 			bookAuthor: result.bookAuthor,
@@ -37,6 +39,39 @@ export default function QuestionPage() {
 		});
 		router.push(`/result?${params.toString()}`);
 	};
+
+	if (isLoading) {
+		return (
+			<main className="min-h-screen flex items-center justify-center p-6">
+				<div className="text-center space-y-8 page-turn-enter">
+					<div className="flex justify-center">
+						<div className="relative">
+							<BookOpen className="w-20 h-20 animate-pulse" strokeWidth={1.5} />
+							<div className="absolute inset-0 animate-ping opacity-20">
+								<BookOpen className="w-20 h-20 text-accent" strokeWidth={1.5} />
+							</div>
+						</div>
+					</div>
+
+					<div className="space-y-3">
+						<h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground">
+							책을 펼치는 중...
+						</h2>
+						<p className="text-muted-foreground text-sm">
+							당신을 위한 문장을 찾고 있습니다
+						</p>
+					</div>
+
+					<div className="flex justify-center gap-2 pt-4">
+						<div className="w-2 h-2 rounded-full bg-accent animate-bounce [animation-delay:-0.3s]" />
+						<div className="w-2 h-2 rounded-full bg-accent animate-bounce [animation-delay:-0.15s]" />
+						<div className="w-2 h-2 rounded-full bg-accent animate-bounce" />
+					</div>
+				</div>
+			</main>
+		);
+	}
+
 	return (
 		<div className="max-w-2xl w-full">
 			<form className="gap-12 flex flex-col pt-12" onSubmit={onSubmit}>

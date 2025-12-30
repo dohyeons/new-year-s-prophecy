@@ -14,6 +14,14 @@ const emotionOptions = [
 	{ id: "grateful", label: "감사함" },
 	{ id: "frustrated", label: "답답함" },
 	{ id: "peaceful", label: "평온함" },
+	{ id: "joyful", label: "즐거움" },
+	{ id: "excited", label: "설렘" },
+	{ id: "sad", label: "슬픔" },
+	{ id: "angry", label: "화남" },
+	{ id: "empty", label: "공허함" },
+	{ id: "nervous", label: "초조함" },
+	{ id: "proud", label: "뿌듯함" },
+	{ id: "regretful", label: "후회됨" },
 ];
 
 export default function QuestionPage() {

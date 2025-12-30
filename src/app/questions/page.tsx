@@ -21,6 +21,8 @@ export default function QuestionPage() {
 	const [thought, setThought] = useState("");
 	const [emotions, setEmotions] = useState<string[]>([]);
 	const [isLoading, setIsLoading] = useState<boolean>(false);
+	const isValid = thought.length !== 0 && emotions.length !== 0;
+
 	const onSubmit = async (e: FormEvent) => {
 		e.preventDefault();
 		setIsLoading(true);
@@ -121,6 +123,7 @@ export default function QuestionPage() {
 				<div className="flex justify-center pt-6">
 					<Button
 						type="submit"
+						disabled={!isValid}
 						size="lg"
 						className="mb-8 px-12 py-6 bg-[#734A3C] text-lg font-medium text-white cursor-pointer"
 					>

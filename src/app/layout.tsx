@@ -14,10 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-	title: "2026년, 책 속 예언",
-	description: "책 속 문장과 함께 알아보는 당신의 2026년",
+	title: "2026년, 책과 예언",
+	description: "책과 함께 알아보는 당신의 2026년",
 	openGraph: {
-		title: "2026년, 책 속 예언",
+		title: "2026년, 책과 예언",
 	},
 };
 

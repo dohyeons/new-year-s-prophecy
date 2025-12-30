@@ -40,10 +40,10 @@ export default function Home() {
 
 			<motion.div variants={itemVariants} className="mb-8">
 				<h1 className="font-sans text-5xl font-bold mb-4 text-center">
-					2026년, 책 속 예언
+					2026년, 책과 예언
 				</h1>
 				<p className="text-xl font-light text-center">
-					책 속 문장과 함께 알아보는 당신의 2026년
+					책과 함께 알아보는 당신의 2026년
 				</p>
 			</motion.div>
 
@@ -52,7 +52,7 @@ export default function Home() {
 				className="text-sm text-muted-foreground pt-8 mb-8"
 			>
 				<p className="text-center mb-3">두 가지 질문에 답하면</p>
-				<p>당신을 위한 책 구절과 함께 2026년을 예언해드립니다</p>
+				<p>당신을 위한 책과 함께 2026년을 예언해드립니다</p>
 			</motion.div>
 
 			<motion.div variants={itemVariants}>

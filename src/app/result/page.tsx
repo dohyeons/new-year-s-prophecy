@@ -64,13 +64,10 @@ export default function ResultPage() {
 	return (
 		<div className="py-8 px-4">
 			<div className="mb-4">
-				<p className="text-xs text-center mb-2">당신을 위한 책 구절</p>
-				<div className="text-center text-3xl font-semibold">{`"${prophecy.quote}"`}</div>
+				<p className="text-xs text-center mb-2">당신을 위한 책</p>
+				<div className="text-center text-3xl font-semibold">{`"${prophecy.bookTitle}"`}</div>
 			</div>
 			<div>
-				<p className="text-xs text-center text-gray-600">
-					{prophecy.bookTitle}
-				</p>
 				<p className="text-xs text-center text-gray-400">
 					{prophecy.bookAuthor}
 				</p>

@@ -1,32 +1,56 @@
 import { NextResponse } from "next/server";
 import OpenAI from "openai";
+
 const client = new OpenAI();
+
+function parseAIJson(text: string) {
+	const cleaned = text
+		.replace(/```json/gi, "")
+		.replace(/```/g, "")
+		.trim();
+
+	return JSON.parse(cleaned);
+}
 
 export async function POST(request: Request) {
 	try {
 		const { thought, emotions } = await request.json();
-		const prompt = `당신은 한국 문학에 정통한 예언가입니다. 사용자의 2025년 경험을 바탕으로 2026년을 예언합니다.
 
-사용자 정보:
-- 2025년 가장 많이 했던 생각: ${thought}
-- 요즘 가장 많이 드는 감정: ${emotions}
+		const prompt = `
+다음 정보를 바탕으로 2026년 예언을 작성하세요.
 
-요구사항: 사용자의 상황에 알맞은 문장을 실제 한국어 책에서 한 문장을 선택하고, 이를 바탕으로 2026년 예언을 2~3문장으로 존댓말로 작성하세요.
+입력:
+- 생각: ${thought}
+- 감정: ${emotions}
 
-JSON 형식으로만 응답:
-{"bookTitle":"책 제목","bookAuthor":"저자명","quote":"발췌 문장","prophecyText":"예언"}`;
+출력 조건:
+- 실제 존재하는 책 1권과 문장 1개 선택
+- 예언은 2문장
+- 존댓말
+- 위안과 안심을 줄 것
+- 반드시 JSON만 반환
+
+JSON 형식:
+{
+  "bookTitle": "",
+  "bookAuthor": "",
+  "quote": "",
+  "prophecyText": ""
+}
+`;
 
 		const response = await client.responses.create({
-			model: "gpt-5-nano",
+			model: "gpt-4o-mini",
 			input: prompt,
 		});
-		const text = response.output_text;
-		const result = JSON.parse(text);
-		return NextResponse.json({
-			result,
-		});
+
+		const rawText = response.output_text;
+
+		const result = parseAIJson(rawText);
+
+		return NextResponse.json({ result });
 	} catch (error) {
-		console.error(error);
+		console.error("Generate prophecy error:", error);
 		return NextResponse.json(
 			{ error: "예언 생성 중 서버 오류가 발생했습니다." },
 			{ status: 500 }

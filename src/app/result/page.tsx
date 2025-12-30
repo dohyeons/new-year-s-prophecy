@@ -50,7 +50,6 @@ export default function ResultPage() {
 		const shareText = `🔮 2026년 나의 예언
 
 📖 「${prophecy.bookTitle}」 - ${prophecy.bookAuthor}
-"${prophecy.quote}"
 
 ✨ ${prophecy.prophecyText}
 

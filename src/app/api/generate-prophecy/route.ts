@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
 출력 조건:
 - 알라딘, yes24에 실제로 존재하는 책 1권과 문장 1개 선택. 지어내지 말 것.
-- 예언은 2문장
+- 예언은 2~3문장
 - 존댓말
 - 위안과 안심을 줄 것
 - 반드시 JSON만 반환

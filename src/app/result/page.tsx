@@ -1,8 +1,9 @@
 "use client";
 
+import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 
-export default function QuestionPage() {
+function ResultContent() {
 	const searchParams = useSearchParams();
 
 	const prophecy = {
@@ -31,5 +32,15 @@ export default function QuestionPage() {
 				<p className="text-xl text-center">{prophecy.prophecyText}</p>
 			</div>
 		</div>
+	);
+}
+
+export default function ResultPage() {
+	return (
+		<Suspense
+			fallback={<div className="py-8 px-4 text-center">로딩 중...</div>}
+		>
+			<ResultContent />
+		</Suspense>
 	);
 }

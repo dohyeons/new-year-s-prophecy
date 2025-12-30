@@ -13,7 +13,7 @@ export default function Home() {
 				<BookOpen size={64} color="#734A3C" />
 			</div>
 			<div className="mb-8">
-				<h1 className="font-sans text-5xl font-bold mb-4">
+				<h1 className="font-sans text-5xl font-bold mb-4 text-center">
 					2026년, 책 속 예언
 				</h1>
 				<p className="text-xl font-light text-center">

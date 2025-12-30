@@ -1,3 +1,35 @@
+"use client";
+
+import { useSearchParams } from "next/navigation";
+
 export default function QuestionPage() {
-	return <div>답변 페이지</div>;
+	const searchParams = useSearchParams();
+
+	const prophecy = {
+		bookTitle: searchParams.get("bookTitle") || "",
+		bookAuthor: searchParams.get("bookAuthor") || "",
+		quote: searchParams.get("quote") || "",
+		prophecyText: searchParams.get("prophecyText") || "",
+	};
+	return (
+		<div className="py-8 px-4">
+			<div className="mb-4">
+				<p className="text-xs text-center mb-2">당신을 위한 책 구절</p>
+				<div className="text-center text-3xl font-semibold">{`"${prophecy.quote}"`}</div>
+			</div>
+			<div>
+				<p className="text-xs text-center text-gray-600">
+					{prophecy.bookTitle}
+				</p>
+				<p className="text-xs text-center text-gray-400">
+					{prophecy.bookAuthor}
+				</p>
+			</div>
+			<hr className="my-8" />
+			<div className="flex flex-col space-y-4">
+				<h2 className="text-center text-2xl font-semibold">2026년, 당신에게</h2>
+				<p className="text-xl text-center">{prophecy.prophecyText}</p>
+			</div>
+		</div>
+	);
 }

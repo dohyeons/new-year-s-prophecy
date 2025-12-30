@@ -29,6 +29,7 @@ export async function POST(request: Request) {
 - 존댓말
 - 위안과 안심을 줄 것
 - 반드시 JSON만 반환
+- 책 제목, 작가, 문장, 예언구를 json형식으로 내보낼 것.
 
 JSON 형식:
 {

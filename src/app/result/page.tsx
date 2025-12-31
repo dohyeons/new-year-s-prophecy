@@ -29,7 +29,6 @@ const itemVariants = {
 
 export default function ResultPage() {
 	const router = useRouter();
-	const [copied, setCopied] = useState(false);
 	const [prophecy, setProphecy] = useState<Prophecy | null>(null);
 	const [isLoaded, setIsLoaded] = useState(false);
 
@@ -63,17 +62,15 @@ export default function ResultPage() {
 
 	const handleShare = async () => {
 		const baseUrl = window.location.origin;
-		const shareText = `🔮 2026년 나의 예언
+		try {
+			await navigator.share({
+				title: "🔮 2026년 나의 예언",
+				text: `📖 「${prophecy.bookTitle}」 - ${prophecy.bookAuthor}
 
-📖 「${prophecy.bookTitle}」 - ${prophecy.bookAuthor}
-
-✨ ${prophecy.prophecyText}
-
-👉 나도 예언 받기: ${baseUrl}`;
-
-		await navigator.clipboard.writeText(shareText);
-		setCopied(true);
-		setTimeout(() => setCopied(false), 2000);
+✨ ${prophecy.prophecyText}`,
+				url: baseUrl,
+			});
+		} catch (error) {}
 	};
 
 	return (
@@ -107,7 +104,7 @@ export default function ResultPage() {
 					onClick={handleShare}
 					className="mb-4 md:flex-1/2 px-12 w-full py-6 bg-[#734A3C] hover:bg-[#734A3C]/90 text-lg font-medium text-white cursor-pointer"
 				>
-					{copied ? "복사됨!" : "공유하기"}
+					공유하기
 				</Button>
 				<Button
 					onClick={() => router.push("/")}

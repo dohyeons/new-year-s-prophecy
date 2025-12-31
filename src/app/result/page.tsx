@@ -31,6 +31,7 @@ export default function ResultPage() {
 	const router = useRouter();
 	const [prophecy, setProphecy] = useState<Prophecy | null>(null);
 	const [isLoaded, setIsLoaded] = useState(false);
+	const [copied, setCopied] = useState(false);
 
 	useEffect(() => {
 		const stored = sessionStorage.getItem("prophecy");
@@ -62,15 +63,34 @@ export default function ResultPage() {
 
 	const handleShare = async () => {
 		const baseUrl = window.location.origin;
-		try {
-			await navigator.share({
-				title: "🔮 2026년 나의 예언",
-				text: `📖 「${prophecy.bookTitle}」 - ${prophecy.bookAuthor}
+		const shareText = `
+📖 「${prophecy.bookTitle}」 - ${prophecy.bookAuthor}
 
-✨ ${prophecy.prophecyText}`,
-				url: baseUrl,
-			});
-		} catch (error) {}
+✨ ${prophecy.prophecyText}
+
+👉 나도 받아보기: ${baseUrl}`;
+
+		if (navigator.share) {
+			try {
+				await navigator.share({
+					title: "🔮 2026년 나의 책",
+					text: shareText,
+				});
+				return;
+			} catch {
+				// 사용자가 취소한 경우 무시
+			}
+		}
+
+		// 폴백: 클립보드에 복사
+		try {
+			await navigator.clipboard.writeText(shareText);
+			setCopied(true);
+			setTimeout(() => setCopied(false), 2000);
+		} catch {
+			// 클립보드도 실패한 경우
+			alert("공유하기가 지원되지 않는 브라우저입니다.");
+		}
 	};
 
 	return (
@@ -104,7 +124,7 @@ export default function ResultPage() {
 					onClick={handleShare}
 					className="mb-4 md:flex-1/2 px-12 w-full py-6 bg-[#734A3C] hover:bg-[#734A3C]/90 text-lg font-medium text-white cursor-pointer"
 				>
-					공유하기
+					{copied ? "복사됨!" : "공유하기"}
 				</Button>
 				<Button
 					onClick={() => router.push("/")}

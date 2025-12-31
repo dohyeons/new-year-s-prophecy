@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { motion } from "motion/react";
 
 interface Prophecy {
 	bookTitle: string;
@@ -10,6 +11,21 @@ interface Prophecy {
 	quote: string;
 	prophecyText: string;
 }
+
+const containerVariants = {
+	hidden: {},
+	show: {
+		transition: {
+			staggerChildren: 0.2,
+			delayChildren: 0.1,
+		},
+	},
+};
+
+const itemVariants = {
+	hidden: { opacity: 0, y: 20 },
+	show: { opacity: 1, y: 0, transition: { duration: 0.6 } },
+};
 
 export default function ResultPage() {
 	const router = useRouter();
@@ -61,22 +77,30 @@ export default function ResultPage() {
 	};
 
 	return (
-		<div className="py-8 px-4">
-			<div className="mb-4">
+		<motion.div
+			variants={containerVariants}
+			initial="hidden"
+			animate="show"
+			className="py-8 px-4"
+		>
+			<motion.div variants={itemVariants} className="mb-4">
 				<p className="text-xs text-center mb-2">당신을 위한 책</p>
 				<div className="text-center text-3xl font-semibold">{`"${prophecy.bookTitle}"`}</div>
-			</div>
-			<div>
+			</motion.div>
+			<motion.div variants={itemVariants}>
 				<p className="text-xs text-center text-gray-400">
 					{prophecy.bookAuthor}
 				</p>
-			</div>
-			<hr className="my-8" />
-			<div className="flex flex-col space-y-4">
+			</motion.div>
+			<motion.hr variants={itemVariants} className="my-8" />
+			<motion.div variants={itemVariants} className="flex flex-col space-y-4">
 				<h2 className="text-center text-2xl font-semibold">2026년, 당신에게</h2>
 				<p className="text-xl text-center">{prophecy.prophecyText}</p>
-			</div>
-			<div className="flex md:flex-row flex-col space-x-2 mt-8">
+			</motion.div>
+			<motion.div
+				variants={itemVariants}
+				className="flex md:flex-row flex-col space-x-2 mt-8"
+			>
 				<Button
 					onClick={handleShare}
 					className="mb-4 md:flex-1/2 px-12 w-full py-6 bg-[#734A3C] hover:bg-[#734A3C]/90 text-lg font-medium text-white cursor-pointer"
@@ -89,7 +113,7 @@ export default function ResultPage() {
 				>
 					다시하기
 				</Button>
-			</div>
-		</div>
+			</motion.div>
+		</motion.div>
 	);
 }

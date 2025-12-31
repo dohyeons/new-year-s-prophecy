@@ -77,18 +77,17 @@ export default function ResultPage() {
 					text: shareText,
 				});
 				return;
-			} catch {
-				// 사용자가 취소한 경우 무시
-			}
+			} catch {}
 		}
 
-		// 폴백: 클립보드에 복사
 		try {
-			await navigator.clipboard.writeText(shareText);
+			await navigator.clipboard.writeText(
+				`🔮 2026년 나의 책
+				` + shareText
+			);
 			setCopied(true);
 			setTimeout(() => setCopied(false), 2000);
 		} catch {
-			// 클립보드도 실패한 경우
 			alert("공유하기가 지원되지 않는 브라우저입니다.");
 		}
 	};
@@ -111,7 +110,7 @@ export default function ResultPage() {
 			</motion.div>
 			<motion.hr variants={itemVariants} className="my-8" />
 			<motion.div variants={itemVariants} className="flex flex-col space-y-4">
-				<h2 className="text-center text-2xl font-semibold">2026년, 당신에게</h2>
+				<h2 className="text-xs text-center">2026년, 당신에게</h2>
 				<p className="text-xl text-center font-serif font-semibold">
 					{prophecy.prophecyText}
 				</p>

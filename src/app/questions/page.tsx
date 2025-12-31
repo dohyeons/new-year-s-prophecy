@@ -84,7 +84,7 @@ export default function QuestionPage() {
 					<h2 className="text-3xl font-semibold">2025년을 돌아보며</h2>
 					<p className="text-sm">솔직하게 답변해주세요</p>
 				</div>
-				<div className="space-y-3 flex flex-col">
+				<div className="space-y-3 flex flex-col p-2">
 					<label htmlFor="thought" className="text-base font-medium">
 						2025년 가장 많이 했던 생각은?
 					</label>
@@ -92,7 +92,7 @@ export default function QuestionPage() {
 						id="thought"
 						value={thought}
 						onChange={e => setThought(e.target.value)}
-						placeholder="예: 이대로 괜찮은 걸까"
+						placeholder="예: 너무 신나는 한 해였다!"
 						className="min-h-12 text-base resize-none bg-card border-border p-2"
 						maxLength={40}
 					/>
@@ -100,7 +100,7 @@ export default function QuestionPage() {
 						{thought.length}/40
 					</p>
 				</div>
-				<div className="flex flex-col space-y-4">
+				<div className="flex flex-col space-y-4 p-2">
 					<p>요즘 가장 많이 드는 감정은? (복수 선택 가능)</p>
 					<div className="grid grid-cols-2 gap-4">
 						{emotionOptions.map(emotion => (

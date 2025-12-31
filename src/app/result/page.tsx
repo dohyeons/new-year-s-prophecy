@@ -95,7 +95,9 @@ export default function ResultPage() {
 			<motion.hr variants={itemVariants} className="my-8" />
 			<motion.div variants={itemVariants} className="flex flex-col space-y-4">
 				<h2 className="text-center text-2xl font-semibold">2026년, 당신에게</h2>
-				<p className="text-xl text-center">{prophecy.prophecyText}</p>
+				<p className="text-xl text-center font-serif font-semibold">
+					{prophecy.prophecyText}
+				</p>
 			</motion.div>
 			<motion.div
 				variants={itemVariants}

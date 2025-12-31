@@ -10,6 +10,7 @@ interface AladinBook {
 	publisher: string;
 	pubDate: string;
 	categoryName: string;
+	cover: string;
 }
 
 interface AladinResponse {
@@ -20,6 +21,7 @@ interface AladinResponse {
 		publisher: string;
 		pubDate: string;
 		categoryName: string;
+		cover: string;
 	}>;
 }
 
@@ -58,7 +60,7 @@ async function searchAladinBooks(keyword: string): Promise<AladinBook[]> {
 
 	const url = `https://www.aladin.co.kr/ttb/api/ItemSearch.aspx?ttbkey=${ttbKey}&Query=${encodeURIComponent(
 		keyword
-	)}&QueryType=Keyword&MaxResults=5&start=1&SearchTarget=Book&output=js&Version=20131101`;
+	)}&QueryType=Keyword&MaxResults=5&start=1&SearchTarget=Book&output=js&Version=20131101&Cover=Big`;
 
 	try {
 		const response = await fetch(url);
@@ -75,6 +77,7 @@ async function searchAladinBooks(keyword: string): Promise<AladinBook[]> {
 			publisher: book.publisher,
 			pubDate: book.pubDate,
 			categoryName: book.categoryName,
+			cover: book.cover,
 		}));
 	} catch (error) {
 		console.error("알라딘 API 오류:", error);
@@ -154,6 +157,16 @@ JSON 형식:
 
 		const rawText = response.output_text;
 		const result = parseAIJson(rawText);
+
+		const selectedBook = uniqueBooks.find(
+			book =>
+				book.title.includes(result.bookTitle) ||
+				result.bookTitle.includes(book.title.split(" - ")[0])
+		);
+
+		if (selectedBook?.cover) {
+			result.bookCover = selectedBook.cover;
+		}
 
 		return NextResponse.json({ result });
 	} catch (error) {

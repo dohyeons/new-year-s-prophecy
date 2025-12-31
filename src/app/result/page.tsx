@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { motion } from "motion/react";
 
@@ -10,6 +11,7 @@ interface Prophecy {
 	bookAuthor: string;
 	quote: string;
 	prophecyText: string;
+	bookCover?: string;
 }
 
 const containerVariants = {
@@ -100,7 +102,19 @@ export default function ResultPage() {
 			className="py-8 px-4"
 		>
 			<motion.div variants={itemVariants} className="mb-4">
-				<p className="text-xs text-center mb-2">당신을 위한 책</p>
+				<p className="text-xs text-center mb-4">당신을 위한 책</p>
+				{prophecy.bookCover && (
+					<div className="flex justify-center mb-4">
+						<Image
+							src={prophecy.bookCover}
+							alt={prophecy.bookTitle}
+							width={128}
+							height={180}
+							className="rounded-md shadow-lg"
+							unoptimized
+						/>
+					</div>
+				)}
 				<div className="text-center text-xl font-semibold">{`"${prophecy.bookTitle}"`}</div>
 			</motion.div>
 			<motion.div variants={itemVariants}>

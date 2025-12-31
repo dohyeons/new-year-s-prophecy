@@ -101,7 +101,7 @@ export default function ResultPage() {
 		>
 			<motion.div variants={itemVariants} className="mb-4">
 				<p className="text-xs text-center mb-2">당신을 위한 책</p>
-				<div className="text-center text-3xl font-semibold">{`"${prophecy.bookTitle}"`}</div>
+				<div className="text-center text-xl font-semibold">{`"${prophecy.bookTitle}"`}</div>
 			</motion.div>
 			<motion.div variants={itemVariants}>
 				<p className="text-xs text-center text-gray-400">

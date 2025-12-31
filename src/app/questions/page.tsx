@@ -60,7 +60,7 @@ export default function QuestionPage() {
 					</div>
 
 					<div className="space-y-3">
-						<h2 className="font-serif text-2xl md:text-3xl font-semibold text-foreground">
+						<h2 className="font-serif text-xl font-semibold text-foreground">
 							책 뒤지는 중...
 						</h2>
 						<p className="text-muted-foreground text-sm">
@@ -82,7 +82,7 @@ export default function QuestionPage() {
 		<div className="max-w-2xl w-full">
 			<form className="gap-12 flex flex-col pt-12" onSubmit={onSubmit}>
 				<div className="flex flex-col items-center">
-					<h2 className="text-3xl font-semibold">2025년을 돌아보며</h2>
+					<h2 className="text-xl font-semibold">2025년을 돌아보며</h2>
 					<p className="text-sm">솔직하게 답변해주세요</p>
 				</div>
 				<div className="space-y-3 flex flex-col p-4">

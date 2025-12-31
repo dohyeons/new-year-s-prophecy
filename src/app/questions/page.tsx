@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { BookOpen } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
@@ -84,7 +85,7 @@ export default function QuestionPage() {
 					<h2 className="text-3xl font-semibold">2025년을 돌아보며</h2>
 					<p className="text-sm">솔직하게 답변해주세요</p>
 				</div>
-				<div className="space-y-3 flex flex-col p-2">
+				<div className="space-y-3 flex flex-col p-4">
 					<label htmlFor="thought" className="text-base font-medium">
 						2025년 가장 많이 했던 생각은?
 					</label>
@@ -100,25 +101,28 @@ export default function QuestionPage() {
 						{thought.length}/40
 					</p>
 				</div>
-				<div className="flex flex-col space-y-4 p-2">
+				<div className="flex flex-col space-y-4 p-4">
 					<p>요즘 가장 많이 드는 감정은? (복수 선택 가능)</p>
 					<div className="grid grid-cols-2 gap-4">
 						{emotionOptions.map(emotion => (
-							<div key={emotion.id}>
-								<input
-									type="checkbox"
-									value={emotion.label}
+							<div key={emotion.id} className="flex items-center space-x-2">
+								<Checkbox
 									id={emotion.id}
-									className="mr-2"
-									onChange={e => {
+									checked={emotions.includes(emotion.label)}
+									onCheckedChange={checked => {
 										setEmotions(prev =>
-											prev.includes(e.target.value)
-												? prev.filter(el => el !== e.target.value)
-												: [...prev, e.target.value]
+											checked
+												? [...prev, emotion.label]
+												: prev.filter(el => el !== emotion.label)
 										);
 									}}
 								/>
-								<label htmlFor={emotion.id}>{emotion.label}</label>
+								<label
+									htmlFor={emotion.id}
+									className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+								>
+									{emotion.label}
+								</label>
 							</div>
 						))}
 					</div>

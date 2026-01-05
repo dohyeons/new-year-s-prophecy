@@ -28,7 +28,7 @@
 ### 1. 저장소 클론
 
 ```bash
-git clone https://github.com/your-username/new-years-prophecy.git
+git clone https://github.com/dohyeons/new-years-prophecy.git
 cd new-years-prophecy
 ```
 

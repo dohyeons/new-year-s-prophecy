@@ -102,7 +102,9 @@ export default function ResultPage() {
 			className="py-8 px-4"
 		>
 			<motion.div variants={itemVariants} className="mb-4">
-				<p className="text-xs text-center mb-4">당신을 위한 책</p>
+				<p className="font-serif font-semibold text-center mb-4 text-[#744A3C]">
+					당신을 위한 책
+				</p>
 				{prophecy.bookCover && (
 					<div className="flex justify-center mb-4">
 						<Image
@@ -124,7 +126,9 @@ export default function ResultPage() {
 			</motion.div>
 			<motion.hr variants={itemVariants} className="my-8" />
 			<motion.div variants={itemVariants} className="flex flex-col space-y-4">
-				<h2 className="text-sm text-center text-[#744A3C]">2026년, 당신에게</h2>
+				<h2 className="text-sm font-serif text-center text-[#744A3C]">
+					2026년, 당신에게
+				</h2>
 				<p className="text-center font-semibold text-[#484340]">
 					{prophecy.prophecyText}
 				</p>
@@ -145,6 +149,28 @@ export default function ResultPage() {
 				>
 					다시하기
 				</Button>
+			</motion.div>
+			<motion.div variants={itemVariants} className="mt-6 text-center">
+				<a
+					href="mailto:ddhhss0603@gmail.com?subject=2026년 책과 예언 피드백"
+					className="inline-flex items-center gap-2 text-sm text-[#9C8B7D] hover:text-[#734A3C] transition-colors"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						width="16"
+						height="16"
+						viewBox="0 0 24 24"
+						fill="none"
+						stroke="currentColor"
+						strokeWidth="2"
+						strokeLinecap="round"
+						strokeLinejoin="round"
+					>
+						<rect width="20" height="16" x="2" y="4" rx="2" />
+						<path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+					</svg>
+					개발자에게 의견주기
+				</a>
 			</motion.div>
 		</motion.div>
 	);

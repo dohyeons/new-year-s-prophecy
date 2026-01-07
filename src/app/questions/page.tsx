@@ -1,7 +1,6 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { BookOpen } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { FormEvent, useState } from "react";
@@ -103,28 +102,30 @@ export default function QuestionPage() {
 				</div>
 				<div className="flex flex-col space-y-4 p-4">
 					<p>요즘 가장 많이 드는 감정은? (복수 선택 가능)</p>
-					<div className="grid grid-cols-2 gap-4">
-						{emotionOptions.map(emotion => (
-							<div key={emotion.id} className="flex items-center space-x-2">
-								<Checkbox
-									id={emotion.id}
-									checked={emotions.includes(emotion.label)}
-									onCheckedChange={checked => {
+					<div className="flex flex-wrap gap-2">
+						{emotionOptions.map(emotion => {
+							const isSelected = emotions.includes(emotion.label);
+							return (
+								<button
+									key={emotion.id}
+									type="button"
+									onClick={() => {
 										setEmotions(prev =>
-											checked
-												? [...prev, emotion.label]
-												: prev.filter(el => el !== emotion.label)
+											isSelected
+												? prev.filter(el => el !== emotion.label)
+												: [...prev, emotion.label]
 										);
 									}}
-								/>
-								<label
-									htmlFor={emotion.id}
-									className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
+									className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
+										isSelected
+											? "bg-[#734A3C] text-white border-[#734A3C]"
+											: "bg-white text-[#734A3C] border-[#734A3C]/30 hover:border-[#734A3C]"
+									}`}
 								>
 									{emotion.label}
-								</label>
-							</div>
-						))}
+								</button>
+							);
+						})}
 					</div>
 				</div>
 				<div className="flex justify-center pt-6">

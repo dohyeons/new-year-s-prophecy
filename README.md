@@ -28,7 +28,7 @@
 ### 1. 저장소 클론
 
 ```bash
-git clone https://github.com/your-username/new-years-prophecy.git
+git clone https://github.com/dohyeons/new-years-prophecy.git
 cd new-years-prophecy
 ```
 
@@ -84,12 +84,6 @@ src/
 | ---------------- | ---------------------- | ---- |
 | `OPENAI_API_KEY` | OpenAI API 키          | ✅   |
 | `ALADIN_TTB_KEY` | 알라딘 오픈 API TTB 키 | ✅   |
-
-## 📱 스크린샷
-
-| 메인           | 질문           | 결과           |
-| -------------- | -------------- | -------------- |
-| 예언 받기 시작 | 생각/감정 입력 | 책 추천 + 예언 |
 
 ## 🚢 배포
 

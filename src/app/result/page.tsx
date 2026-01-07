@@ -118,14 +118,14 @@ export default function ResultPage() {
 				<div className="text-center text-xl font-semibold">{`"${prophecy.bookTitle}"`}</div>
 			</motion.div>
 			<motion.div variants={itemVariants}>
-				<p className="text-xs text-center text-gray-400">
+				<p className="text-xs text-center text-[#9C8B7D]">
 					{prophecy.bookAuthor}
 				</p>
 			</motion.div>
 			<motion.hr variants={itemVariants} className="my-8" />
 			<motion.div variants={itemVariants} className="flex flex-col space-y-4">
-				<h2 className="text-xs text-center">2026년, 당신에게</h2>
-				<p className="text-xl text-center font-serif font-semibold">
+				<h2 className="text-sm text-center text-[#744A3C]">2026년, 당신에게</h2>
+				<p className="text-center font-semibold text-[#484340]">
 					{prophecy.prophecyText}
 				</p>
 			</motion.div>

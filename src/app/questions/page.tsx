@@ -60,7 +60,7 @@ export default function QuestionPage() {
 
 					<div className="space-y-3">
 						<h2 className="font-serif text-xl font-semibold text-foreground">
-							책 뒤지는 중...
+							책 찾는 중...
 						</h2>
 						<p className="text-muted-foreground text-sm">
 							당신을 위한 책을 찾고 있습니다

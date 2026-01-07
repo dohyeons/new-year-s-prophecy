@@ -79,12 +79,12 @@ export default function QuestionPage() {
 
 	return (
 		<div className="max-w-2xl w-full">
-			<form className="gap-12 flex flex-col pt-12" onSubmit={onSubmit}>
+			<form className=" flex flex-col pt-12" onSubmit={onSubmit}>
 				<div className="flex flex-col items-center">
 					<h2 className="text-xl font-semibold">2025년을 돌아보며</h2>
 					<p className="text-sm">솔직하게 답변해주세요</p>
 				</div>
-				<div className="space-y-3 flex flex-col p-4">
+				<div className="space-y-3 flex flex-col px-4 pt-4">
 					<label htmlFor="thought" className="text-base font-medium">
 						2025년 가장 많이 했던 생각은?
 					</label>
@@ -116,7 +116,7 @@ export default function QuestionPage() {
 												: [...prev, emotion.label]
 										);
 									}}
-									className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 border ${
+									className={`px-3 py-1 rounded-full text-sm font-medium transition-all duration-200 border ${
 										isSelected
 											? "bg-[#734A3C] text-white border-[#734A3C]"
 											: "bg-white text-[#734A3C] border-[#734A3C]/30 hover:border-[#734A3C]"
